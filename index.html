@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tele Sena • Pesquisa Rápida</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e6ebf4;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-step {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+      }
+      50% {
+        box-shadow: 0 12px 30px rgba(22, 163, 74, 0.55);
+      }
+    }
+
+    .btn-wpp-glow {
+      animation: pulseGlow 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-5 text-gray-900">
+
+  <!-- Container Mobile-First centralizado (max-width 480px) -->
+  <main class="w-full max-w-[480px] min-h-screen sm:min-h-[calc(100vh-40px)] bg-[#f4f6fa] sm:rounded-3xl sm:overflow-hidden shadow-2xl flex flex-col relative border border-gray-200/70">
+
+    <!-- 1. Faixa Institucional Superior -->
+    <div class="bg-[#082254] text-white px-4 py-2.5 flex items-center justify-between border-b border-blue-800/60">
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-[#ffd400] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase text-blue-50">
+          TELE SENA • PESQUISA RÁPIDA
+        </span>
+      </div>
+      <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-950/70 px-2 py-0.5 rounded-full border border-emerald-500/30">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        ATIVO
+      </span>
+    </div>
+
+    <!-- 2. Banner Principal Adaptado para Celular -->
+    <header class="relative w-full min-h-[245px] bg-gradient-to-br from-[#082254] via-[#0f3b8c] to-[#1d4ed8] overflow-hidden flex items-end">
+      
+      <!-- Foto do apresentador: basta salvar como banner-apresentador.jpg na mesma pasta do index.html -->
+      <img
+        src="./banner-apresentador.jpg.jfif"
+        alt="Apresentador Tele Sena"
+        style="object-fit: cover; object-position: center 18%;"
+        class="absolute inset-0 w-full h-full z-[1]"
+        onerror="this.style.display='none'"
+      />
+
+      <!-- Ilustração SVG estilizada de estúdio, globo dourado, logo Tele Sena e apresentador -->
+      <svg class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none z-0" viewBox="0 0 480 260" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="studioLight" cx="70%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#082254" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="goldSphere" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="50%" stop-color="#ffd400" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+          <linearGradient id="suitFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1e293b" />
+            <stop offset="100%" stop-color="#090d16" />
+          </linearGradient>
+          <linearGradient id="skinFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fed7aa" />
+            <stop offset="100%" stop-color="#fdba74" />
+          </linearGradient>
+        </defs>
+
+        <rect width="480" height="260" fill="url(#studioLight)" />
+
+        <!-- Globo dourado de sorteio -->
+        <g transform="translate(82, 86)">
+          <path d="M-44 48 L-34 98 M44 48 L34 98 M-50 98 L50 98" stroke="url(#goldSphere)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9" />
+          <circle cx="0" cy="0" r="44" fill="#ffd400" fill-opacity="0.16" stroke="url(#goldSphere)" stroke-width="3.5" />
+          <ellipse cx="0" cy="0" rx="44" ry="15" fill="none" stroke="url(#goldSphere)" stroke-width="2" />
+          <ellipse cx="0" cy="0" rx="17" ry="44" fill="none" stroke="url(#goldSphere)" stroke-width="2" />
+          <line x1="-44" y1="0" x2="44" y2="0" stroke="url(#goldSphere)" stroke-width="1.8" />
+          <circle cx="-13" cy="14" r="6.5" fill="#ffffff" />
+          <circle cx="8" cy="17" r="6.5" fill="#ffd400" />
+          <circle cx="19" cy="5" r="6" fill="#ffffff" />
+          <circle cx="-3" cy="3" r="6" fill="#fde047" />
+        </g>
+
+        <!-- Emblema Tele Sena estilizado no fundo direito -->
+        <g transform="translate(382, 72)">
+          <circle cx="0" cy="0" r="44" fill="#0f3b8c" stroke="#ffd400" stroke-width="4" opacity="0.85" />
+          <text x="0" y="-4" text-anchor="middle" fill="#ffd400" font-family="Inter, sans-serif" font-weight="900" font-size="13" letter-spacing="0.5">TELE</text>
+          <text x="0" y="13" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="14" letter-spacing="0.5">SENA</text>
+        </g>
+
+        <!-- Apresentador centralizado (enquadramento superior) -->
+        <g transform="translate(245, 20)">
+          <path d="M-76 175 C-74 128, -42 114, 0 114 C42 114, 74 128, 76 175 Z" fill="url(#suitFill)" />
+          <polygon points="-18,114 18,114 0,158" fill="#ffffff" />
+          <polygon points="-5,118 5,118 8,154 0,164 -8,154" fill="#0f3b8c" />
+          <rect x="-13" y="92" width="26" height="26" rx="8" fill="url(#skinFill)" />
+          <rect x="-28" y="34" width="56" height="68" rx="26" fill="url(#skinFill)" />
+          <path d="M-29 56 C-31 24, -14 16, 4 17 C22 18, 32 28, 29 56 C27 42, 18 36, 0 36 C-18 36, -26 42, -29 56 Z" fill="#1e293b" />
+          <path d="M-17 55 Q-11 52 -6 55" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <path d="M6 55 Q11 52 17 55" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <circle cx="-11" cy="62" r="2.6" fill="#0f172a" />
+          <circle cx="11" cy="62" r="2.6" fill="#0f172a" />
+          <path d="M-12 78 Q0 89 12 78 Z" fill="#ffffff" />
+          <g transform="translate(52, 118)">
+            <rect x="-10" y="0" width="22" height="24" rx="7" fill="url(#skinFill)" />
+            <rect x="-6" y="-14" width="9" height="18" rx="4.5" fill="url(#skinFill)" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Degradê azul escuro na base para contraste perfeito -->
+      <div class="absolute inset-0 bg-gradient-to-t from-[#082254] via-[#082254]/75 to-transparent z-[2] pointer-events-none"></div>
+
+      <!-- Título e Subtítulo do Banner -->
+      <div class="relative z-[3] w-full px-5 pt-20 pb-5">
+        <div class="inline-flex items-center gap-1.5 bg-[#ffd400] text-[#082254] text-[11px] font-black tracking-wide uppercase px-3 py-1 rounded-full mb-2.5 shadow-sm">
+          <span>★</span>
+          <span>TELE SENA • PESQUISA RÁPIDA</span>
+        </div>
+        <h1 class="text-white text-[24px] sm:text-[26px] leading-[1.15] font-black tracking-tight drop-shadow">
+          Participe da nossa pesquisa rápida!
+        </h1>
+        <p class="text-blue-100 text-[13.5px] leading-snug mt-1.5 font-medium">
+          Responda 3 perguntas no seu celular e continue seu atendimento.
+        </p>
+      </div>
+    </header>
+
+    <!-- 3. Barra de Credibilidade Institucional -->
+    <div class="bg-[#eef3fc] border-b border-blue-200/70 px-4 py-2.5 grid grid-cols-2 gap-2">
+      <div class="flex items-center justify-center gap-1.5 bg-white py-1.5 px-2.5 rounded-xl border border-blue-100 shadow-xs">
+        <span class="text-xs">🔒</span>
+        <span class="text-[11px] font-bold text-[#082254]">Ambiente Seguro (SSL)</span>
+      </div>
+      <div class="flex items-center justify-center gap-1.5 bg-white py-1.5 px-2.5 rounded-xl border border-blue-100 shadow-xs">
+        <span class="text-xs">✅</span>
+        <span class="text-[11px] font-bold text-[#082254]">Atendimento Verificado</span>
+      </div>
+    </div>
+
+    <!-- 4. Barra de Progresso das 3 Etapas -->
+    <section class="bg-white px-5 py-3.5 border-b border-gray-200/80">
+      <div class="flex justify-between items-center text-xs font-extrabold text-[#0f3b8c] mb-1.5">
+        <span id="progress-label">Pergunta 1 de 3</span>
+        <span id="progress-percent" class="bg-blue-50 text-[#0f3b8c] px-2.5 py-0.5 rounded-md border border-blue-100">33%</span>
+      </div>
+      <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden p-0.5">
+        <div id="progress-fill" class="h-full bg-gradient-to-r from-[#0f3b8c] via-blue-600 to-[#ffd400] rounded-full transition-all duration-300 ease-out" style="width: 33%"></div>
+      </div>
+    </section>
+
+    <!-- 5. Área Principal do Cartão (1 etapa por vez) -->
+    <section class="flex-1 px-4 pt-4 pb-6 flex flex-col justify-between">
+      <div id="quiz-card" class="bg-white rounded-2xl p-5 shadow-lg shadow-blue-950/5 border border-gray-200/90 animate-step"></div>
+
+      <!-- 6. Rodapé Institucional -->
+      <footer class="mt-5 pt-3.5 border-t border-gray-200/80 text-center space-y-1.5">
+        <div class="flex items-center justify-center gap-2 text-[11px] font-bold text-[#082254]">
+          <span>Privacidade</span>
+          <span class="text-gray-300">•</span>
+          <span>Termos de Uso</span>
+          <span class="text-gray-300">•</span>
+          <span>Atendimento Seguro</span>
+        </div>
+        <div class="flex items-center justify-center gap-1.5 text-[10.5px] font-semibold text-gray-500">
+          <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+          </svg>
+          <span>Conexão Criptografada (SSL) • Proteção de Dados (LGPD)</span>
+        </div>
+        <p class="text-[10px] text-gray-400 leading-tight px-2">
+          Pesquisa de atendimento interativa. Suas respostas são confidenciais e utilizadas apenas para direcionar seu contato no WhatsApp.
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // Número oficial configurado para redirecionamento
+    const WHATSAPP_NUMBER = "5511985681910";
+
+    const perguntas = [
+      {
+        badge: "PERGUNTA 01 / 03",
+        texto: "Você já comprou na Tele Sena alguma vez?",
+        opcoes: ["Sim", "Não", "Já ganhei algo"]
+      },
+      {
+        badge: "PERGUNTA 02 / 03",
+        texto: "Qual foi a última vez que você comprou?",
+        opcoes: ["Essa semana", "Esse mês", "Esse ano", "Não lembro"]
+      },
+      {
+        badge: "PERGUNTA 03 / 03",
+        texto: "Se você ganhasse R$ 50 MIL hoje, o que faria primeiro?",
+        opcoes: ["Pagar dívidas", "Investir", "Comprar uma casa", "Viajar"]
+      }
+    ];
+
+    const letras = ["A", "B", "C", "D"];
+    let etapaAtual = 0; // 0, 1, 2 = perguntas | 3 = tela final
+    const respostas = {};
+    let protocoloGerado = gerarProtocolo();
+
+    const cardEl = document.getElementById("quiz-card");
+    const labelEl = document.getElementById("progress-label");
+    const percentEl = document.getElementById("progress-percent");
+    const fillEl = document.getElementById("progress-fill");
+
+    function gerarProtocolo() {
+      const numeroAleatorio = Math.floor(1000 + Math.random() * 9000);
+      return `#TS-2026-${numeroAleatorio}`;
+    }
+
+    function atualizarBarraProgresso() {
+      if (etapaAtual < perguntas.length) {
+        const pct = Math.round(((etapaAtual + 1) / perguntas.length) * 100);
+        labelEl.textContent = `Pergunta ${etapaAtual + 1} de ${perguntas.length}`;
+        percentEl.textContent = `${pct}%`;
+        fillEl.style.width = `${pct}%`;
+      } else {
+        labelEl.textContent = "Etapa Final • Protocolo Gerado";
+        percentEl.textContent = "100%";
+        fillEl.style.width = "100%";
+      }
+    }
+
+    function renderizarEtapa() {
+      atualizarBarraProgresso();
+
+      cardEl.classList.remove("animate-step");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("animate-step");
+
+      // Renderiza 1 pergunta por vez
+      if (etapaAtual < perguntas.length) {
+        const atual = perguntas[etapaAtual];
+        const respostaSalva = respostas[etapaAtual];
+
+        const opcoesHTML = atual.opcoes
+          .map((opcao, index) => {
+            const selecionada = respostaSalva === opcao;
+            const classesCard = selecionada
+              ? "border-[#0f3b8c] bg-blue-50/90 ring-2 ring-[#0f3b8c]/20 shadow-xs"
+              : "border-gray-200 bg-gray-50/80 hover:border-[#0f3b8c]/60 hover:bg-blue-50/40";
+            const classesLetra = selecionada
+              ? "bg-[#0f3b8c] text-white border-[#0f3b8c]"
+              : "bg-white text-[#0f3b8c] border-gray-300";
+
+            return `
+              <button
+                type="button"
+                onclick="escolherOpcao(${index})"
+                class="w-full flex items-center gap-3.5 text-left p-3.5 rounded-xl border-2 transition-all duration-150 active:scale-[0.99] ${classesCard}"
+              >
+                <span class="w-8 h-8 min-w-[32px] rounded-lg border flex items-center justify-center text-xs font-extrabold transition-colors ${classesLetra}">
+                  ${letras[index]}
+                </span>
+                <span class="text-[15px] font-bold text-gray-900 leading-snug flex-1">
+                  ${opcao}
+                </span>
+                ${selecionada ? '<span class="text-[#0f3b8c] font-black text-base">✓</span>' : ''}
+              </button>
+            `;
+          })
+          .join("");
+
+        const botaoVoltar =
+          etapaAtual > 0
+            ? `<button
+                type="button"
+                onclick="voltarEtapa()"
+                class="py-3.5 px-4 rounded-xl border border-gray-300 bg-white text-gray-600 font-bold text-sm hover:bg-gray-50 active:scale-[0.98] transition"
+              >
+                ← Voltar
+              </button>`
+            : "";
+
+        const textoAvancar =
+          etapaAtual === perguntas.length - 1 ? "Validar Respostas →" : "Continuar →";
+
+        cardEl.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-[#0f3b8c] text-[11px] font-extrabold tracking-wider uppercase border border-blue-100">
+              ${atual.badge}
+            </span>
+            <span class="text-[11px] font-semibold text-gray-400">Selecione 1 opção</span>
+          </div>
+
+          <h2 class="text-[19px] leading-[1.32] font-extrabold text-gray-900 mb-4">
+            ${atual.texto}
+          </h2>
+
+          <div class="space-y-2.5">
+            ${opcoesHTML}
+          </div>
+
+          <div class="flex items-center gap-2.5 mt-6">
+            ${botaoVoltar}
+            <button
+              type="button"
+              onclick="avancarEtapa()"
+              ${!respostaSalva ? "disabled" : ""}
+              class="flex-1 py-3.5 px-5 rounded-xl bg-[#0f3b8c] text-white font-extrabold text-[15px] shadow-md hover:bg-[#082254] disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.99] transition"
+            >
+              ${textoAvancar}
+            </button>
+          </div>
+        `;
+      } else {
+        // Etapa 4: Tela Final de Conclusão com Credibilidade Institucional e Protocolo
+        const r1 = respostas[0] || "-";
+        const r2 = respostas[1] || "-";
+        const r3 = respostas[2] || "-";
+
+        const linhasMensagem = [
+          "Olá! Concluí a Pesquisa Premiada Tele Sena.",
+          `• Protocolo: ${protocoloGerado}`,
+          `• Já comprou na Tele Sena? ${r1}`,
+          `• Última compra: ${r2}`,
+          `• Se ganhasse R$ 50 MIL hoje: ${r3}`
+        ];
+        const mensagemWhatsApp = linhasMensagem.join("\n");
+        const urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagemWhatsApp)}`;
+
+        cardEl.innerHTML = `
+          <div class="text-center">
+            <!-- Ícone de check verde verificado -->
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-[#16a34a] flex items-center justify-center mx-auto mb-3 border-4 border-emerald-50 shadow-xs">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold tracking-wider uppercase mb-2">
+              <span>✓</span>
+              <span>REGISTRO CONCLUÍDO</span>
+            </div>
+
+            <h2 class="text-[22px] leading-tight font-black text-gray-900 mb-2">
+              Parabéns, você concluiu o quiz!
+            </h2>
+
+            <p class="text-[13.5px] text-gray-600 leading-relaxed mb-4">
+              Obrigado por participar! Seu protocolo foi gerado com segurança. Clique no botão verde abaixo para falar com nossa equipe no WhatsApp.
+            </p>
+
+            <!-- Box de Segurança Institucional + Protocolo + Resumo -->
+            <div class="bg-[#f8faff] border border-blue-200/80 rounded-xl p-3.5 text-left mb-5 space-y-2.5">
+              <div class="flex items-center justify-between pb-2 border-b border-blue-100">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#0f3b8c]" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-[11px] font-extrabold text-[#082254]">Central de Atendimento Verificada • Tele Sena</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-blue-100">
+                <span class="text-[11px] font-semibold text-gray-500 uppercase">Protocolo:</span>
+                <span class="text-xs font-black text-[#0f3b8c] tracking-wide">${protocoloGerado}</span>
+              </div>
+
+              <div class="text-xs text-gray-700 space-y-1 pt-0.5">
+                <p><span class="font-bold text-gray-900">1. Já comprou na Tele Sena?</span> ${r1}</p>
+                <p><span class="font-bold text-gray-900">2. Última compra:</span> ${r2}</p>
+                <p><span class="font-bold text-gray-900">3. Objetivo com R$ 50 MIL:</span> ${r3}</p>
+              </div>
+            </div>
+
+            <!-- Botão Verde WhatsApp de Alta Conversão -->
+            <a
+              href="${urlWhatsApp}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-4 px-5 rounded-xl bg-[#16a34a] hover:bg-green-700 text-white font-extrabold text-[15px] btn-wpp-glow flex items-center justify-center gap-2.5 active:scale-[0.99] transition mb-2.5"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>Continuar no WhatsApp Oficial →</span>
+            </a>
+
+            <p class="text-[11px] text-gray-500 font-medium mb-3">
+              Canal direto: <strong class="text-gray-700">+55 (11) 98568-1910</strong>
+            </p>
+
+            <div>
+              <button
+                type="button"
+                onclick="reiniciarQuiz()"
+                class="text-xs font-semibold text-gray-400 hover:text-gray-700 underline underline-offset-4 py-1 px-3 transition"
+              >
+                Responder novamente
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function escolherOpcao(indiceOpcao) {
+      const opcaoTexto = perguntas[etapaAtual].opcoes[indiceOpcao];
+      respostas[etapaAtual] = opcaoTexto;
+      renderizarEtapa();
+    }
+
+    function avancarEtapa() {
+      if (!respostas[etapaAtual]) return;
+      etapaAtual += 1;
+      renderizarEtapa();
+    }
+
+    function voltarEtapa() {
+      if (etapaAtual > 0) {
+        etapaAtual -= 1;
+        renderizarEtapa();
+      }
+    }
+
+    function reiniciarQuiz() {
+      etapaAtual = 0;
+      protocoloGerado = gerarProtocolo();
+      Object.keys(respostas).forEach((key) => delete respostas[key]);
+      renderizarEtapa();
+    }
+
+    // Inicializa a primeira etapa
+    renderizarEtapa();
+  </script>
+</body>
+</html>
